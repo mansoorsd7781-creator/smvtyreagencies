@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMV Tyre Agencies – Narsaraopet</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #111; --charcoal: #1e1e1e; --steel: #2d2d2d;
+    --red: #e01e1e; --red-dark: #b81818;
+    --white: #fff; --offwhite: #f5f5f5; --muted: #888;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--offwhite); color: var(--black); }
+
+  /* HEADER */
+  header {
+    background: var(--black); padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--red);
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--white); letter-spacing: 2px; text-decoration: none; cursor: pointer; }
+  .logo span { color: var(--red); }
+  nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  nav a { color: #ccc; text-decoration: none; font-size: 14px; font-weight: 500; padding: 7px 13px; border-radius: 4px; transition: color 0.2s; cursor: pointer; }
+  nav a:hover { color: var(--white); }
+  nav a.active { color: var(--white); background: #222; }
+  .nav-cta { background: var(--red) !important; color: var(--white) !important; font-weight: 600 !important; border-radius: 4px; }
+  .nav-cta:hover { background: var(--red-dark) !important; }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.visible { display: block; }
+
+  /* TICKER */
+  .ticker { background: var(--red); color: var(--white); padding: 10px 0; overflow: hidden; white-space: nowrap; }
+  .ticker-inner { display: inline-block; animation: tick 22s linear infinite; font-size: 13px; font-weight: 600; letter-spacing: 1px; }
+  @keyframes tick { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+
+  /* HERO */
+  .hero { background: var(--black); color: var(--white); padding: 90px 24px 80px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center top, rgba(224,30,30,0.2) 0%, transparent 70%); pointer-events: none; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 3px; color: var(--red); text-transform: uppercase; margin-bottom: 16px; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, 11vw, 110px); line-height: 1; letter-spacing: 3px; margin-bottom: 20px; }
+  .hero p { font-size: 16px; color: #aaa; max-width: 500px; margin: 0 auto 36px; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-red { background: var(--red); color: var(--white); padding: 14px 28px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; border: none; font-family: 'Inter', sans-serif; transition: background 0.2s, transform 0.1s; display: inline-block; }
+  .btn-red:hover { background: var(--red-dark); transform: translateY(-2px); }
+  .btn-ghost { border: 2px solid #555; color: var(--white); padding: 12px 26px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; background: none; font-family: 'Inter', sans-serif; transition: border-color 0.2s, transform 0.1s; display: inline-block; }
+  .btn-ghost:hover { border-color: var(--white); transform: translateY(-2px); }
+
+  /* PAGE HERO */
+  .page-hero { background: var(--black); color: var(--white); padding: 60px 24px; text-align: center; border-bottom: 3px solid var(--red); }
+  .page-hero .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 3px; color: var(--red); text-transform: uppercase; margin-bottom: 12px; }
+  .page-hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 8vw, 80px); letter-spacing: 3px; }
+  .page-hero p { margin-top: 12px; color: #aaa; font-size: 15px; }
+
+  /* SECTION */
+  .section { padding: 60px 24px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(30px, 5vw, 52px); letter-spacing: 2px; color: var(--black); margin-bottom: 36px; }
+  .section-title.white { color: var(--white); }
+  .section-label.light { color: #ff6060; }
+
+  /* HOME - QUICK CARDS */
+  .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+  .quick-card { background: var(--white); border-radius: 10px; padding: 28px 22px; text-align: center; border-bottom: 3px solid var(--red); cursor: pointer; color: var(--black); transition: box-shadow 0.2s, transform 0.15s; }
+  .quick-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.1); transform: translateY(-4px); }
+  .quick-card .icon { font-size: 36px; margin-bottom: 12px; }
+  .quick-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .quick-card p { font-size: 13px; color: var(--muted); }
+
+  /* BRANDS */
+  .brands-grid { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .brand-card { background: var(--white); border: 1px solid #e0e0e0; border-radius: 10px; padding: 22px 34px; font-size: 18px; font-weight: 700; letter-spacing: 1px; transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s; }
+  .brand-card:hover { border-color: var(--red); box-shadow: 0 4px 20px rgba(224,30,30,0.12); transform: translateY(-3px); }
+
+  /* PRICES */
+  .prices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
+  .price-card { background: var(--white); border-radius: 10px; padding: 26px 20px; text-align: center; border: 1px solid #e0e0e0; transition: box-shadow 0.2s, transform 0.15s; }
+  .price-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.1); transform: translateY(-3px); }
+  .price-brand { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .price-amount { font-size: 26px; font-weight: 700; color: var(--red); }
+  .price-note { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* SERVICES PAGE */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .service-card { background: var(--steel); border-radius: 12px; padding: 32px 26px; border-left: 4px solid var(--red); transition: transform 0.15s, box-shadow 0.15s; }
+  .service-card:hover { transform: translateY(-5px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+  .s-icon { font-size: 38px; margin-bottom: 16px; }
+  .service-card h3 { font-size: 19px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+  .service-card p { font-size: 14px; color: #bbb; line-height: 1.7; }
+
+  /* VEHICLES */
+  .vehicles-grid { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .vehicle-chip { background: var(--white); border: 1px solid #ddd; border-radius: 50px; padding: 12px 24px; font-size: 15px; font-weight: 600; transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s; }
+  .vehicle-chip:hover { border-color: var(--red); box-shadow: 0 3px 14px rgba(224,30,30,0.15); transform: translateY(-2px); }
+
+  /* BRANDS GRID (services page) */
+  .brands-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .brand-card2 { background: var(--white); border: 1px solid #e0e0e0; border-radius: 10px; padding: 22px; text-align: center; font-size: 17px; font-weight: 700; transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s; }
+  .brand-card2:hover { border-color: var(--red); box-shadow: 0 4px 18px rgba(224,30,30,0.12); transform: translateY(-3px); }
+  .brand-card2 .b-icon { font-size: 28px; margin-bottom: 8px; }
+
+  /* CTA BANNER */
+  .cta-banner { background: var(--red); color: var(--white); text-align: center; padding: 50px 24px; }
+  .cta-banner h2 { font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 2px; margin-bottom: 16px; }
+  .cta-banner p { font-size: 15px; margin-bottom: 28px; opacity: 0.9; }
+  .btn-white { background: var(--white); color: var(--red); padding: 14px 30px; border-radius: 6px; font-weight: 700; font-size: 15px; cursor: pointer; border: none; font-family: 'Inter', sans-serif; transition: opacity 0.2s; }
+  .btn-white:hover { opacity: 0.88; }
+
+  /* BOOKING FORM */
+  .form-section { padding: 60px 24px; }
+  .form-section-inner { max-width: 640px; margin: 0 auto; }
+  .steps { display: flex; gap: 0; margin-bottom: 40px; }
+  .step { flex: 1; text-align: center; padding: 14px 8px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); border-bottom: 3px solid #ddd; transition: color 0.3s, border-color 0.3s; }
+  .step.active { color: var(--red); border-bottom-color: var(--red); }
+  .step.done { color: #4caf50; border-bottom-color: #4caf50; }
+  .step-num { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 22px; margin-bottom: 2px; }
+  .form-card { background: var(--white); border-radius: 14px; padding: 36px; box-shadow: 0 4px 30px rgba(0,0,0,0.08); border-top: 4px solid var(--red); display: none; }
+  .form-card.visible { display: block; }
+  .form-card h2 { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 2px; margin-bottom: 6px; }
+  .form-card .subtitle { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .form-group input, .form-group select { width: 100%; padding: 12px 14px; border: 1.5px solid #ddd; border-radius: 6px; font-size: 14px; font-family: 'Inter', sans-serif; background: var(--offwhite); color: var(--black); outline: none; transition: border-color 0.2s; }
+  .form-group input:focus, .form-group select:focus { border-color: var(--red); background: var(--white); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .btn-next, .btn-prev, .btn-submit { padding: 14px 28px; border-radius: 6px; font-size: 15px; font-weight: 700; font-family: 'Inter', sans-serif; cursor: pointer; border: none; transition: background 0.2s, transform 0.1s; letter-spacing: 0.5px; }
+  .btn-next, .btn-submit { background: var(--red); color: var(--white); width: 100%; margin-top: 8px; }
+  .btn-next:hover, .btn-submit:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-prev { background: #eee; color: var(--black); margin-right: 10px; }
+  .btn-prev:hover { background: #ddd; }
+  .btn-row { display: flex; align-items: center; margin-top: 10px; }
+  .btn-row .btn-submit { flex: 1; }
+  .summary-box { background: var(--offwhite); border-radius: 8px; padding: 20px; margin-bottom: 24px; border-left: 4px solid var(--red); }
+  .summary-box h3 { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .summary-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #e0e0e0; font-size: 14px; }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row span:first-child { color: var(--muted); }
+  .summary-row span:last-child { font-weight: 600; }
+  .success-card { background: var(--white); border-radius: 14px; padding: 50px 36px; box-shadow: 0 4px 30px rgba(0,0,0,0.08); text-align: center; border-top: 4px solid #4caf50; display: none; }
+  .success-card.visible { display: block; }
+  .success-icon { font-size: 60px; margin-bottom: 16px; }
+  .success-card h2 { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 2px; color: #2e7d32; margin-bottom: 10px; }
+  .success-card p { color: var(--muted); font-size: 15px; margin-bottom: 24px; line-height: 1.6; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 36px; }
+  .contact-card { background: var(--charcoal); border-radius: 12px; padding: 30px 24px; color: var(--white); text-align: center; transition: transform 0.15s, box-shadow 0.15s; }
+  .contact-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.3); }
+  .c-icon { font-size: 36px; margin-bottom: 14px; }
+  .c-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-bottom: 8px; }
+  .c-value { font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .c-value a { color: var(--white); text-decoration: none; }
+  .c-value a:hover { color: var(--red); }
+  .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 40px; }
+  .action-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 20px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none; transition: opacity 0.2s, transform 0.15s; }
+  .action-btn:hover { opacity: 0.88; transform: translateY(-2px); }
+  .btn-wa { background: #25D366; color: var(--white); }
+  .btn-call1 { background: var(--red); color: var(--white); }
+  .btn-call2 { background: #333; color: var(--white); }
+  .btn-maps { background: #4285F4; color: var(--white); }
+  .map-wrap { border-radius: 14px; overflow: hidden; border: 3px solid var(--red); }
+  .map-wrap iframe { width: 100%; height: 380px; border: none; display: block; }
+  .hours-card { background: var(--white); border-radius: 12px; padding: 32px; border-left: 4px solid var(--red); }
+  .hours-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; margin-bottom: 20px; }
+  .hours-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row .day { font-weight: 600; }
+  .hours-row .time { color: var(--muted); }
+  .map-hours-grid { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; }
+
+  /* FOOTER */
+  footer { background: var(--black); color: #888; text-align: center; padding: 24px; font-size: 13px; border-top: 2px solid var(--red); }
+  footer strong { color: var(--white); }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    header { flex-direction: column; gap: 10px; }
+    .two-col { grid-template-columns: 1fr; }
+    .form-card { padding: 24px 18px; }
+    .map-hours-grid { grid-template-columns: 1fr; }
+    .action-grid { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 60px 20px 50px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" onclick="showPage('home')">SMV <span>TYRE</span> AGENCIES</div>
+  <nav>
+    <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+    <a onclick="showPage('services')" id="nav-services">Services</a>
+    <a onclick="showPage('tyres')" id="nav-tyres">🛞 Tyres & Tubes</a>
+    <a onclick="showPage('booking')" id="nav-booking">Book</a>
+    <a onclick="showPage('contact')" id="nav-contact">Contact</a>
+    <a href="tel:9948494619" class="nav-cta">📞 Call Now</a>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════════════════ HOME PAGE -->
+<div class="page visible" id="page-home">
+
+  <section class="hero">
+    <p class="eyebrow">Narsaraopet's Trusted Tyre Shop</p>
+    <h1>Grip the Road.<br>Trust SMV.</h1>
+    <p>TVS · MRF · Apollo · CEAT · JK Tyre<br>All Sizes. All Vehicles. All Tubes.</p>
+    <div class="hero-btns">
+      <button class="btn-red" onclick="showPage('booking')">📋 Book Service</button>
+      <button class="btn-ghost" onclick="showPage('contact')">📍 Get Directions</button>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <span class="ticker-inner">🔧 Tyre Replacement &nbsp;|&nbsp; ⚙️ Wheel Alignment &nbsp;|&nbsp; 🩹 Puncture Repair &nbsp;|&nbsp; 🏍️ Bikes · Cars · Autos · Lorries · Tractors &nbsp;|&nbsp; ✅ MRF · Apollo · CEAT · JK Tyre · TVS Eurogrip &nbsp;|&nbsp; 📞 9948494619 &nbsp;|&nbsp; 📞 9951721203 &nbsp;|&nbsp;</span>
+  </div>
+
+  <section class="section" style="background:var(--charcoal);">
+    <div class="section-inner">
+      <p class="section-label light">Quick Access</p>
+      <h2 class="section-title white">WHAT DO YOU NEED?</h2>
+      <div class="quick-grid">
+        <div class="quick-card" onclick="showPage('services')"><div class="icon">🛞</div><h3>Our Services</h3><p>Replacement, Alignment, Puncture & more</p></div>
+        <div class="quick-card" onclick="showPage('booking')"><div class="icon">📋</div><h3>Book Service</h3><p>Send booking via WhatsApp instantly</p></div>
+        <div class="quick-card" onclick="showPage('contact')"><div class="icon">📍</div><h3>Find Us</h3><p>Location, phone numbers & directions</p></div>
+        <div class="quick-card" onclick="window.location='tel:9948494619'"><div class="icon">📞</div><h3>Call Us Now</h3><p>9948494619 / 9951721203</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <p class="section-label">What We Stock</p>
+      <h2 class="section-title">TOP BRANDS</h2>
+      <div class="brands-grid">
+        <div class="brand-card">🔵 MRF</div>
+        <div class="brand-card">🟠 Apollo</div>
+        <div class="brand-card">🔴 CEAT</div>
+        <div class="brand-card">🟡 JK Tyre</div>
+        <div class="brand-card">🟢 TVS Eurogrip</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#ebebeb;">
+    <div class="section-inner">
+      <p class="section-label">Stock & Pricing</p>
+      <h2 class="section-title">TYRES & TUBES</h2>
+      <p style="font-size:13px;color:#e01e1e;font-weight:600;margin-bottom:24px;padding:10px 16px;background:#fff3f3;border-left:4px solid #e01e1e;border-radius:4px;">⚠️ Prices listed are approximate. Actual prices ki call cheyandi: <a href="tel:9948494619" style="color:#e01e1e;">9948494619</a></p>
+
+      <!-- TABS -->
+      <div style="display:flex;gap:0;margin-bottom:28px;border-bottom:2px solid #ddd;">
+        <button onclick="switchTab('tyres')" id="tab-tyres" style="flex:1;padding:13px;font-size:14px;font-weight:700;border:none;background:#e01e1e;color:#fff;cursor:pointer;border-radius:6px 0 0 0;">🛞 Tyres</button>
+        <button onclick="switchTab('tubes')" id="tab-tubes" style="flex:1;padding:13px;font-size:14px;font-weight:700;border:none;background:#ddd;color:#555;cursor:pointer;border-radius:0 6px 0 0;">🔵 Tubes</button>
+      </div>
+
+      <!-- TYRES TABLE -->
+      <div id="list-tyres">
+        <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+          <thead>
+            <tr style="background:#111;color:#fff;">
+              <th style="padding:14px 16px;text-align:left;font-size:13px;letter-spacing:1px;">Brand</th>
+              <th style="padding:14px 16px;text-align:left;font-size:13px;letter-spacing:1px;">Size</th>
+              <th style="padding:14px 16px;text-align:left;font-size:13px;letter-spacing:1px;">Vehicle</th>
+              <th style="padding:14px 16px;text-align:right;font-size:13px;letter-spacing:1px;">Approx. Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">90/90-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,800</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">100/90-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹2,000</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">110/80-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹2,200</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">Apollo</td><td style="padding:12px 16px;color:#555;">90/90-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,650</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">Apollo</td><td style="padding:12px 16px;color:#555;">100/90-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,850</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">CEAT</td><td style="padding:12px 16px;color:#555;">90/90-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,600</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">CEAT</td><td style="padding:12px 16px;color:#555;">100/90-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,800</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">JK Tyre</td><td style="padding:12px 16px;color:#555;">90/90-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,550</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">TVS Eurogrip</td><td style="padding:12px 16px;color:#555;">90/90-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,450</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">TVS Eurogrip</td><td style="padding:12px 16px;color:#555;">100/90-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,650</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">155/70-13</td><td style="padding:12px 16px;color:#555;">Car</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹3,200</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">165/65-14</td><td style="padding:12px 16px;color:#555;">Car</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹3,600</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">Apollo</td><td style="padding:12px 16px;color:#555;">165/65-14</td><td style="padding:12px 16px;color:#555;">Car</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹3,300</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">CEAT</td><td style="padding:12px 16px;color:#555;">175/65-15</td><td style="padding:12px 16px;color:#555;">Car</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹3,800</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">4.00-8</td><td style="padding:12px 16px;color:#555;">Auto</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹2,400</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">Apollo</td><td style="padding:12px 16px;color:#555;">4.00-8</td><td style="padding:12px 16px;color:#555;">Auto</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹2,200</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">7.50-16</td><td style="padding:12px 16px;color:#555;">Lorry</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹8,500</td></tr>
+            <tr style="background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">14.9-28</td><td style="padding:12px 16px;color:#555;">Tractor</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹12,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TUBES TABLE -->
+      <div id="list-tubes" style="display:none;">
+        <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+          <thead>
+            <tr style="background:#111;color:#fff;">
+              <th style="padding:14px 16px;text-align:left;font-size:13px;letter-spacing:1px;">Brand</th>
+              <th style="padding:14px 16px;text-align:left;font-size:13px;letter-spacing:1px;">Size</th>
+              <th style="padding:14px 16px;text-align:left;font-size:13px;letter-spacing:1px;">Vehicle</th>
+              <th style="padding:14px 16px;text-align:right;font-size:13px;letter-spacing:1px;">Approx. Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">2.75-18</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹280</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">3.00-18</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹320</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">90/90-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹300</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">100/90-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹340</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">TVS</td><td style="padding:12px 16px;color:#555;">2.75-18</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹240</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">TVS</td><td style="padding:12px 16px;color:#555;">3.00-18</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹270</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">TVS</td><td style="padding:12px 16px;color:#555;">90/90-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹260</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">Apollo</td><td style="padding:12px 16px;color:#555;">100/90-17</td><td style="padding:12px 16px;color:#555;">Bike</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹310</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">4.00-8</td><td style="padding:12px 16px;color:#555;">Auto</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹450</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">TVS</td><td style="padding:12px 16px;color:#555;">4.00-8</td><td style="padding:12px 16px;color:#555;">Auto</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹400</td></tr>
+            <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">7.50-16</td><td style="padding:12px 16px;color:#555;">Lorry</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹900</td></tr>
+            <tr style="background:#fafafa;"><td style="padding:12px 16px;font-weight:700;">MRF</td><td style="padding:12px 16px;color:#555;">14.9-28</td><td style="padding:12px 16px;color:#555;">Tractor</td><td style="padding:12px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,800</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="text-align:center;margin-top:20px;font-size:12px;color:#999;">* Prices approximate. Call for exact rates. Stock subject to availability.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>© 2026 SMV Tyre Agencies</strong> — Narsaraopet, Andhra Pradesh</p>
+    <p style="margin-top:6px;" id="fdate"></p>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════ SERVICES PAGE -->
+<div class="page" id="page-services">
+
+  <div class="page-hero">
+    <p class="eyebrow">Everything You Need</p>
+    <h1>OUR SERVICES</h1>
+    <p>Professional tyre services for all vehicle types in Narsaraopet</p>
+  </div>
+
+  <section class="section" style="background: var(--charcoal);">
+    <div class="section-inner">
+      <p class="section-label light">What We Offer</p>
+      <h2 class="section-title white">SERVICE LIST</h2>
+      <div class="services-grid">
+        <div class="service-card"><div class="s-icon">🔄</div><h3>Tyre Replacement</h3><p>All brands available — MRF, Apollo, CEAT, JK Tyre, TVS Eurogrip. We fit the right tyre for your vehicle size and usage.</p></div>
+        <div class="service-card"><div class="s-icon">⚙️</div><h3>Wheel Balancing & Alignment</h3><p>Precise alignment and balancing to extend tyre life, improve fuel efficiency and ensure smooth safe rides.</p></div>
+        <div class="service-card"><div class="s-icon">🩹</div><h3>Puncture Repair</h3><p>Fast and reliable puncture repair service. Tube and tubeless — we fix it quickly so you are back on the road.</p></div>
+        <div class="service-card"><div class="s-icon">🛞</div><h3>Tube Replacement</h3><p>MRF, TVS, Apollo tubes in all sizes — 2.75-18, 3.00-18, 90/90-17, 100/90-17 and more. Available in stock.</p></div>
+        <div class="service-card"><div class="s-icon">🔍</div><h3>Tyre Inspection</h3><p>Free visual check on tread depth, sidewall condition and pressure. Know when it is time to replace before it is too late.</p></div>
+        <div class="service-card"><div class="s-icon">💨</div><h3>Air Pressure Check</h3><p>Quick tyre pressure check and inflation for all vehicle types. Correct pressure means better mileage and safety.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <p class="section-label">Vehicle Types</p>
+      <h2 class="section-title">WE SERVICE ALL VEHICLES</h2>
+      <div class="vehicles-grid">
+        <div class="vehicle-chip">🏍️ Bikes</div>
+        <div class="vehicle-chip">🚗 Cars</div>
+        <div class="vehicle-chip">🛺 Autos</div>
+        <div class="vehicle-chip">🚛 Lorries</div>
+        <div class="vehicle-chip">🚜 Tractors</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--white);">
+    <div class="section-inner">
+      <p class="section-label">Brands In Stock</p>
+      <h2 class="section-title">AVAILABLE BRANDS</h2>
+      <div class="brands-grid2">
+        <div class="brand-card2"><div class="b-icon">🔵</div>MRF</div>
+        <div class="brand-card2"><div class="b-icon">🟠</div>Apollo</div>
+        <div class="brand-card2"><div class="b-icon">🔴</div>CEAT</div>
+        <div class="brand-card2"><div class="b-icon">🟡</div>JK Tyre</div>
+        <div class="brand-card2"><div class="b-icon">🟢</div>TVS Eurogrip</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2>READY TO BOOK?</h2>
+    <p>Send us your details via WhatsApp and we will get it done fast.</p>
+    <button class="btn-white" onclick="showPage('booking')">📋 Book a Service Now</button>
+  </div>
+
+  <footer>
+    <p><strong>© 2026 SMV Tyre Agencies</strong> — Narsaraopet, Andhra Pradesh</p>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════ BOOKING PAGE -->
+<div class="page" id="page-booking">
+
+  <div class="page-hero">
+    <p class="eyebrow">Quick & Easy</p>
+    <h1>BOOK A SERVICE</h1>
+    <p>Fill the form below — booking will be sent directly to WhatsApp</p>
+  </div>
+
+  <section class="form-section">
+    <div class="form-section-inner">
+
+      <div class="steps">
+        <div class="step active" id="step-ind-1"><span class="step-num">1</span>Your Details</div>
+        <div class="step" id="step-ind-2"><span class="step-num">2</span>Vehicle Info</div>
+        <div class="step" id="step-ind-3"><span class="step-num">3</span>Service</div>
+        <div class="step" id="step-ind-4"><span class="step-num">4</span>Confirm</div>
+      </div>
+
+      <div class="form-card visible" id="card-1">
+        <h2>Your Details</h2>
+        <p class="subtitle">Step 1 of 4 — Tell us who you are</p>
+        <div class="two-col">
+          <div class="form-group"><label>Full Name</label><input type="text" id="name" placeholder="Your name (optional)"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" id="phone" placeholder="10-digit number (optional)"></div>
+        </div>
+        <button class="btn-next" onclick="goStep(1,2)">Next →</button>
+      </div>
+
+      <div class="form-card" id="card-2">
+        <h2>Vehicle Info</h2>
+        <p class="subtitle">Step 2 of 4 — Tell us about your vehicle</p>
+        <div class="two-col">
+          <div class="form-group">
+            <label>Vehicle Type</label>
+            <select id="vehicleType">
+              <option value="">Select type (optional)</option>
+              <option>Bike</option><option>Car</option><option>Auto</option><option>Lorry</option><option>Tractor</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Vehicle Number</label><input type="text" id="vehicleNum" placeholder="e.g. AP07 AB 1234 (optional)"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-prev" onclick="goStep(2,1)">← Back</button>
+          <button class="btn-next" onclick="goStep(2,3)">Next →</button>
+        </div>
+      </div>
+
+      <div class="form-card" id="card-3">
+        <h2>Service Required</h2>
+        <p class="subtitle">Step 3 of 4 — What do you need?</p>
+        <div class="form-group">
+          <label>Service Type</label>
+          <select id="need">
+            <option value="">Select service (optional)</option>
+            <option>Tyre Replacement</option><option>Tube Replacement</option>
+            <option>Tyre + Tube Replacement</option><option>Puncture Repair</option>
+            <option>Wheel Alignment</option><option>Air Pressure Check</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Tyre Brand</label>
+          <select id="tyreBrand">
+            <option value="">Select brand (optional)</option>
+            <option>MRF</option><option>Apollo</option><option>CEAT</option><option>JK Tyre</option><option>TVS Eurogrip</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tube Size (if applicable)</label>
+          <select id="tubeSize">
+            <option value="">Select tube size</option>
+            <option>MRF Tube 2.75-18</option><option>MRF Tube 3.00-18</option>
+            <option>TVS Tube 90/90-17</option><option>Apollo Tube 100/90-17</option>
+            <option>Not Required</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Additional Notes</label><input type="text" id="notes" placeholder="Any special requirement..."></div>
+        <div class="btn-row">
+          <button class="btn-prev" onclick="goStep(3,2)">← Back</button>
+          <button class="btn-next" onclick="goStep(3,4)">Review →</button>
+        </div>
+      </div>
+
+      <div class="form-card" id="card-4">
+        <h2>Confirm Booking</h2>
+        <p class="subtitle">Step 4 of 4 — Review and send</p>
+        <div class="summary-box">
+          <h3>Booking Summary</h3>
+          <div class="summary-row"><span>Name</span><span id="s-name">—</span></div>
+          <div class="summary-row"><span>Phone</span><span id="s-phone">—</span></div>
+          <div class="summary-row"><span>Vehicle Type</span><span id="s-vtype">—</span></div>
+          <div class="summary-row"><span>Vehicle No.</span><span id="s-vnum">—</span></div>
+          <div class="summary-row"><span>Service</span><span id="s-need">—</span></div>
+          <div class="summary-row"><span>Tyre Brand</span><span id="s-brand">—</span></div>
+          <div class="summary-row"><span>Tube Size</span><span id="s-tube">—</span></div>
+          <div class="summary-row"><span>Notes</span><span id="s-notes">—</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-prev" onclick="goStep(4,3)">← Edit</button>
+          <button class="btn-submit" onclick="sendWhatsApp()">📲 Send via WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="success-card" id="success">
+        <div class="success-icon">✅</div>
+        <h2>BOOKING SENT!</h2>
+        <p>Your service request has been sent to SMV Tyre Agencies via WhatsApp.<br>We will contact you shortly to confirm.</p>
+        <button class="btn-red" onclick="resetBooking()">← Back to Home</button>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>© 2026 SMV Tyre Agencies</strong> — Narsaraopet, Andhra Pradesh</p>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════ CONTACT PAGE -->
+<div class="page" id="page-contact">
+
+  <div class="page-hero">
+    <p class="eyebrow">We Are Here For You</p>
+    <h1>CONTACT US</h1>
+    <p>Visit us, call us or WhatsApp us — we are always ready to help</p>
+  </div>
+
+  <section class="section">
+    <div class="section-inner">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">REACH US</h2>
+      <div class="contact-grid">
+        <div class="contact-card"><div class="c-icon">📍</div><div class="c-label">Address</div><div class="c-value">Narsaraopet Guntur Road,<br>Infront of Peddha Masid,<br>Narsaraopet, A.P.</div></div>
+        <div class="contact-card"><div class="c-icon">📞</div><div class="c-label">Phone 1</div><div class="c-value"><a href="tel:9948494619">9948494619</a></div></div>
+        <div class="contact-card"><div class="c-icon">📞</div><div class="c-label">Phone 2</div><div class="c-value"><a href="tel:9951721203">9951721203</a></div></div>
+        <div class="contact-card"><div class="c-icon">💬</div><div class="c-label">WhatsApp</div><div class="c-value"><a href="https://wa.me/919948494619" target="_blank">Chat with us</a></div></div>
+      </div>
+      <div class="action-grid">
+        <a href="https://wa.me/919948494619" target="_blank" class="action-btn btn-wa">💬 WhatsApp Us</a>
+        <a href="tel:9948494619" class="action-btn btn-call1">📞 Call 9948494619</a>
+        <a href="tel:9951721203" class="action-btn btn-call2">📞 Call 9951721203</a>
+        <a href="https://www.google.com/maps/place/smv+Tire+Agences/@16.2362954,80.0558294,19.31z" target="_blank" class="action-btn btn-maps">🗺️ Google Maps</a>
+      </div>
+      <div class="map-hours-grid">
+        <div>
+          <p class="section-label">Our Location</p>
+          <h2 class="section-title">FIND US ON MAP</h2>
+          <div class="map-wrap">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387.2!2d80.0553973!3d16.2364182!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4a812458bba017%3A0x12248c1a4a991a02!2sSMV%20Tyre%20Agencies!5e0!3m2!1sen!2sin!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+        <div>
+          <p class="section-label">Timings</p>
+          <h2 class="section-title">SHOP HOURS</h2>
+          <div class="hours-card">
+            <h3>🕐 Working Hours</h3>
+            <div class="hours-row"><span class="day">Monday</span><span class="time">8:00 AM – 8:00 PM</span></div>
+            <div class="hours-row"><span class="day">Tuesday</span><span class="time">8:00 AM – 8:00 PM</span></div>
+            <div class="hours-row"><span class="day">Wednesday</span><span class="time">8:00 AM – 8:00 PM</span></div>
+            <div class="hours-row"><span class="day">Thursday</span><span class="time">8:00 AM – 8:00 PM</span></div>
+            <div class="hours-row"><span class="day">Friday</span><span class="time">8:00 AM – 8:00 PM</span></div>
+            <div class="hours-row"><span class="day">Saturday</span><span class="time">8:00 AM – 8:00 PM</span></div>
+            <div class="hours-row"><span class="day">Sunday</span><span class="time">9:00 AM – 6:00 PM</span></div>
+          </div>
+          <div style="margin-top:16px; text-align:center;">
+            <button class="btn-red" onclick="showPage('booking')" style="font-size:15px;">📋 Book a Service</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>© 2026 SMV Tyre Agencies</strong> — Narsaraopet, Andhra Pradesh</p>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════ TYRES & TUBES PAGE -->
+<div class="page" id="page-tyres">
+
+  <div class="page-hero">
+    <p class="eyebrow">All Brands In Stock</p>
+    <h1>TYRES & TUBES</h1>
+    <p>MRF · Apollo · CEAT · JK Tyre · TVS Eurogrip — All sizes available</p>
+  </div>
+
+  <!-- BRAND LOGOS SECTION -->
+  <section class="section" style="background:var(--white);">
+    <div class="section-inner">
+      <p class="section-label">Our Brands</p>
+      <h2 class="section-title">AVAILABLE BRANDS</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin-bottom:16px;">
+
+        <div onclick="scrollToBrand('mrf')" style="background:#fff;border:2px solid #e0e0e0;border-radius:14px;padding:28px 20px;text-align:center;cursor:pointer;transition:all 0.2s;box-shadow:0 2px 10px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#e01e1e';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='#e0e0e0';this.style.transform='translateY(0)'">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/MRF_Logo.svg/320px-MRF_Logo.svg.png" alt="MRF" style="height:60px;object-fit:contain;margin-bottom:12px;">
+          <div style="font-size:16px;font-weight:700;">MRF</div>
+          <div style="font-size:12px;color:#888;margin-top:4px;">Madras Rubber Factory</div>
+        </div>
+
+        <div onclick="scrollToBrand('apollo')" style="background:#fff;border:2px solid #e0e0e0;border-radius:14px;padding:28px 20px;text-align:center;cursor:pointer;transition:all 0.2s;box-shadow:0 2px 10px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#e01e1e';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='#e0e0e0';this.style.transform='translateY(0)'">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Apollo_Tyres_Logo.svg/320px-Apollo_Tyres_Logo.svg.png" alt="Apollo" style="height:60px;object-fit:contain;margin-bottom:12px;">
+          <div style="font-size:16px;font-weight:700;">Apollo</div>
+          <div style="font-size:12px;color:#888;margin-top:4px;">Apollo Tyres Ltd</div>
+        </div>
+
+        <div onclick="scrollToBrand('ceat')" style="background:#fff;border:2px solid #e0e0e0;border-radius:14px;padding:28px 20px;text-align:center;cursor:pointer;transition:all 0.2s;box-shadow:0 2px 10px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#e01e1e';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='#e0e0e0';this.style.transform='translateY(0)'">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/CEAT_logo.svg/320px-CEAT_logo.svg.png" alt="CEAT" style="height:60px;object-fit:contain;margin-bottom:12px;">
+          <div style="font-size:16px;font-weight:700;">CEAT</div>
+          <div style="font-size:12px;color:#888;margin-top:4px;">CEAT Tyres</div>
+        </div>
+
+        <div onclick="scrollToBrand('jk')" style="background:#fff;border:2px solid #e0e0e0;border-radius:14px;padding:28px 20px;text-align:center;cursor:pointer;transition:all 0.2s;box-shadow:0 2px 10px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#e01e1e';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='#e0e0e0';this.style.transform='translateY(0)'">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/JK_Tyre_logo.svg/320px-JK_Tyre_logo.svg.png" alt="JK Tyre" style="height:60px;object-fit:contain;margin-bottom:12px;">
+          <div style="font-size:16px;font-weight:700;">JK Tyre</div>
+          <div style="font-size:12px;color:#888;margin-top:4px;">JK Tyre & Industries</div>
+        </div>
+
+        <div onclick="scrollToBrand('tvs')" style="background:#fff;border:2px solid #e0e0e0;border-radius:14px;padding:28px 20px;text-align:center;cursor:pointer;transition:all 0.2s;box-shadow:0 2px 10px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#e01e1e';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='#e0e0e0';this.style.transform='translateY(0)'">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/TVS_Eurogrip_Logo.svg/320px-TVS_Eurogrip_Logo.svg.png" alt="TVS Eurogrip" style="height:60px;object-fit:contain;margin-bottom:12px;">
+          <div style="font-size:16px;font-weight:700;">TVS Eurogrip</div>
+          <div style="font-size:12px;color:#888;margin-top:4px;">TVS Srichakra Ltd</div>
+        </div>
+
+      </div>
+      <p style="text-align:center;font-size:13px;color:#888;margin-top:8px;">👆 Brand click chesthe aa brand products ki jump avutundi</p>
+    </div>
+  </section>
+
+  <!-- PRICE WARNING -->
+  <div style="background:#fff3f3;border-top:2px solid #e01e1e;border-bottom:2px solid #e01e1e;padding:14px 24px;text-align:center;">
+    <p style="font-size:13px;color:#e01e1e;font-weight:600;">⚠️ Below prices are approximate only. Actual rates ki call cheyandi: <a href="tel:9948494619" style="color:#e01e1e;text-decoration:underline;">9948494619</a> &nbsp;|&nbsp; <a href="tel:9951721203" style="color:#e01e1e;text-decoration:underline;">9951721203</a></p>
+  </div>
+
+  <!-- MRF SECTION -->
+  <section class="section" id="brand-mrf" style="background:var(--offwhite);">
+    <div class="section-inner">
+      <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px;flex-wrap:wrap;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/MRF_Logo.svg/200px-MRF_Logo.svg.png" alt="MRF" style="height:50px;object-fit:contain;">
+        <div>
+          <p class="section-label">Tyres & Tubes</p>
+          <h2 class="section-title" style="margin-bottom:0;">MRF</h2>
+        </div>
+      </div>
+      <h4 style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:12px;">🛞 Tyres</h4>
+      <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);margin-bottom:24px;">
+        <thead><tr style="background:#111;color:#fff;"><th style="padding:12px 16px;text-align:left;font-size:12px;">Size</th><th style="padding:12px 16px;text-align:left;font-size:12px;">Vehicle</th><th style="padding:12px 16px;text-align:right;font-size:12px;">Approx. Price</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:11px 16px;">90/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,800</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:11px 16px;">100/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹2,000</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:11px 16px;">110/80-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹2,200</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:11px 16px;">155/70-13</td><td style="padding:11px 16px;color:#666;">Car</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹3,200</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:11px 16px;">165/65-14</td><td style="padding:11px 16px;color:#666;">Car</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹3,600</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:11px 16px;">4.00-8</td><td style="padding:11px 16px;color:#666;">Auto</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹2,400</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:11px 16px;">7.50-16</td><td style="padding:11px 16px;color:#666;">Lorry</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹8,500</td></tr>
+          <tr><td style="padding:11px 16px;">14.9-28</td><td style="padding:11px 16px;color:#666;">Tractor</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹12,000</td></tr>
+        </tbody>
+      </table>
+      <h4 style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:12px;">🔵 Tubes</h4>
+      <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+        <thead><tr style="background:#111;color:#fff;"><th style="padding:12px 16px;text-align:left;font-size:12px;">Size</th><th style="padding:12px 16px;text-align:left;font-size:12px;">Vehicle</th><th style="padding:12px 16px;text-align:right;font-size:12px;">Approx. Price</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:11px 16px;">2.75-18</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹280</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:11px 16px;">3.00-18</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹320</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:11px 16px;">90/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹300</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:11px 16px;">100/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹340</td></tr>
+          <tr><td style="padding:11px 16px;">7.50-16</td><td style="padding:11px 16px;color:#666;">Lorry</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹900</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- APOLLO SECTION -->
+  <section class="section" id="brand-apollo" style="background:#fff;">
+    <div class="section-inner">
+      <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px;flex-wrap:wrap;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Apollo_Tyres_Logo.svg/200px-Apollo_Tyres_Logo.svg.png" alt="Apollo" style="height:50px;object-fit:contain;">
+        <div>
+          <p class="section-label">Tyres & Tubes</p>
+          <h2 class="section-title" style="margin-bottom:0;">APOLLO</h2>
+        </div>
+      </div>
+      <h4 style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:12px;">🛞 Tyres</h4>
+      <table style="width:100%;border-collapse:collapse;background:#fafafa;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);margin-bottom:24px;">
+        <thead><tr style="background:#111;color:#fff;"><th style="padding:12px 16px;text-align:left;font-size:12px;">Size</th><th style="padding:12px 16px;text-align:left;font-size:12px;">Vehicle</th><th style="padding:12px 16px;text-align:right;font-size:12px;">Approx. Price</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #f0f0f0;background:#fff;"><td style="padding:11px 16px;">90/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,650</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:11px 16px;">100/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,850</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;background:#fff;"><td style="padding:11px 16px;">165/65-14</td><td style="padding:11px 16px;color:#666;">Car</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹3,300</td></tr>
+          <tr><td style="padding:11px 16px;">4.00-8</td><td style="padding:11px 16px;color:#666;">Auto</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹2,200</td></tr>
+        </tbody>
+      </table>
+      <h4 style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:12px;">🔵 Tubes</h4>
+      <table style="width:100%;border-collapse:collapse;background:#fafafa;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+        <thead><tr style="background:#111;color:#fff;"><th style="padding:12px 16px;text-align:left;font-size:12px;">Size</th><th style="padding:12px 16px;text-align:left;font-size:12px;">Vehicle</th><th style="padding:12px 16px;text-align:right;font-size:12px;">Approx. Price</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #f0f0f0;background:#fff;"><td style="padding:11px 16px;">100/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹310</td></tr>
+          <tr><td style="padding:11px 16px;">4.00-8</td><td style="padding:11px 16px;color:#666;">Auto</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹420</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CEAT SECTION -->
+  <section class="section" id="brand-ceat" style="background:var(--offwhite);">
+    <div class="section-inner">
+      <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px;flex-wrap:wrap;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/CEAT_logo.svg/200px-CEAT_logo.svg.png" alt="CEAT" style="height:50px;object-fit:contain;">
+        <div>
+          <p class="section-label">Tyres & Tubes</p>
+          <h2 class="section-title" style="margin-bottom:0;">CEAT</h2>
+        </div>
+      </div>
+      <h4 style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:12px;">🛞 Tyres</h4>
+      <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+        <thead><tr style="background:#111;color:#fff;"><th style="padding:12px 16px;text-align:left;font-size:12px;">Size</th><th style="padding:12px 16px;text-align:left;font-size:12px;">Vehicle</th><th style="padding:12px 16px;text-align:right;font-size:12px;">Approx. Price</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:11px 16px;">90/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,600</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:11px 16px;">100/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,800</td></tr>
+          <tr><td style="padding:11px 16px;">175/65-15</td><td style="padding:11px 16px;color:#666;">Car</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹3,800</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- JK TYRE SECTION -->
+  <section class="section" id="brand-jk" style="background:#fff;">
+    <div class="section-inner">
+      <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px;flex-wrap:wrap;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/JK_Tyre_logo.svg/200px-JK_Tyre_logo.svg.png" alt="JK Tyre" style="height:50px;object-fit:contain;">
+        <div>
+          <p class="section-label">Tyres</p>
+          <h2 class="section-title" style="margin-bottom:0;">JK TYRE</h2>
+        </div>
+      </div>
+      <h4 style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:12px;">🛞 Tyres</h4>
+      <table style="width:100%;border-collapse:collapse;background:#fafafa;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+        <thead><tr style="background:#111;color:#fff;"><th style="padding:12px 16px;text-align:left;font-size:12px;">Size</th><th style="padding:12px 16px;text-align:left;font-size:12px;">Vehicle</th><th style="padding:12px 16px;text-align:right;font-size:12px;">Approx. Price</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #f0f0f0;background:#fff;"><td style="padding:11px 16px;">90/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,550</td></tr>
+          <tr><td style="padding:11px 16px;">100/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,750</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TVS EUROGRIP SECTION -->
+  <section class="section" id="brand-tvs" style="background:var(--offwhite);">
+    <div class="section-inner">
+      <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px;flex-wrap:wrap;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/TVS_Eurogrip_Logo.svg/200px-TVS_Eurogrip_Logo.svg.png" alt="TVS Eurogrip" style="height:50px;object-fit:contain;">
+        <div>
+          <p class="section-label">Tyres & Tubes</p>
+          <h2 class="section-title" style="margin-bottom:0;">TVS EUROGRIP</h2>
+        </div>
+      </div>
+      <h4 style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:12px;">🛞 Tyres</h4>
+      <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);margin-bottom:24px;">
+        <thead><tr style="background:#111;color:#fff;"><th style="padding:12px 16px;text-align:left;font-size:12px;">Size</th><th style="padding:12px 16px;text-align:left;font-size:12px;">Vehicle</th><th style="padding:12px 16px;text-align:right;font-size:12px;">Approx. Price</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:11px 16px;">90/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,450</td></tr>
+          <tr><td style="padding:11px 16px;">100/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹1,650</td></tr>
+        </tbody>
+      </table>
+      <h4 style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:12px;">🔵 Tubes</h4>
+      <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+        <thead><tr style="background:#111;color:#fff;"><th style="padding:12px 16px;text-align:left;font-size:12px;">Size</th><th style="padding:12px 16px;text-align:left;font-size:12px;">Vehicle</th><th style="padding:12px 16px;text-align:right;font-size:12px;">Approx. Price</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:11px 16px;">2.75-18</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹240</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;"><td style="padding:11px 16px;">3.00-18</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹270</td></tr>
+          <tr style="border-bottom:1px solid #f0f0f0;"><td style="padding:11px 16px;">90/90-17</td><td style="padding:11px 16px;color:#666;">Bike</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹260</td></tr>
+          <tr><td style="padding:11px 16px;">4.00-8</td><td style="padding:11px 16px;color:#666;">Auto</td><td style="padding:11px 16px;text-align:right;font-weight:700;color:#e01e1e;">₹400</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BOOK CTA -->
+  <div class="cta-banner">
+    <h2>NEED A TYRE OR TUBE?</h2>
+    <p>Call us or book via WhatsApp — we will get it ready for you.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-white" onclick="showPage('booking')">📋 Book Now</button>
+      <a href="https://wa.me/919948494619" target="_blank" style="background:rgba(255,255,255,0.2);color:#fff;padding:14px 28px;border-radius:6px;font-weight:700;text-decoration:none;font-size:15px;border:2px solid rgba(255,255,255,0.5);">💬 WhatsApp</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>© 2026 SMV Tyre Agencies</strong> — Narsaraopet, Andhra Pradesh</p>
+  </footer>
+</div>
+
+<script>
+  // ── PAGE SWITCHING ──
+  function scrollToBrand(brand) {
+    const el = document.getElementById('brand-' + brand);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function switchTab(tab) {
+    document.getElementById('list-tyres').style.display = tab === 'tyres' ? 'block' : 'none';
+    document.getElementById('list-tubes').style.display = tab === 'tubes' ? 'block' : 'none';
+    document.getElementById('tab-tyres').style.background = tab === 'tyres' ? '#e01e1e' : '#ddd';
+    document.getElementById('tab-tyres').style.color = tab === 'tyres' ? '#fff' : '#555';
+    document.getElementById('tab-tubes').style.background = tab === 'tubes' ? '#e01e1e' : '#ddd';
+    document.getElementById('tab-tubes').style.color = tab === 'tubes' ? '#fff' : '#555';
+  }
+
+  function showPage(page) {
+    const pages = ['home', 'services', 'tyres', 'booking', 'contact'];
+    pages.forEach(p => {
+      document.getElementById('page-' + p).classList.remove('visible');
+      const nav = document.getElementById('nav-' + p);
+      if (nav) nav.classList.remove('active');
+    });
+    document.getElementById('page-' + page).classList.add('visible');
+    const activeNav = document.getElementById('nav-' + page);
+    if (activeNav) activeNav.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Reset booking form when navigating to booking
+    if (page === 'booking') resetBookingForm();
+  }
+
+  // ── FOOTER DATE ──
+  document.getElementById('fdate').textContent = 'Today: ' + new Date().toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' });
+
+  // ── BOOKING STEPS ──
+  function goStep(from, to) {
+    if (to > from) {
+      if (from === 3) {
+        document.getElementById('s-name').textContent  = document.getElementById('name').value || 'Not provided';
+        document.getElementById('s-phone').textContent = document.getElementById('phone').value || 'Not provided';
+        document.getElementById('s-vtype').textContent = document.getElementById('vehicleType').value || 'Not specified';
+        document.getElementById('s-vnum').textContent  = document.getElementById('vehicleNum').value || 'Not provided';
+        document.getElementById('s-need').textContent  = document.getElementById('need').value || 'Not specified';
+        document.getElementById('s-brand').textContent = document.getElementById('tyreBrand').value || 'Not specified';
+        document.getElementById('s-tube').textContent  = document.getElementById('tubeSize').value || 'Not Required';
+        document.getElementById('s-notes').textContent = document.getElementById('notes').value || 'None';
+      }
+    }
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById('card-' + i).classList.remove('visible');
+      const ind = document.getElementById('step-ind-' + i);
+      ind.classList.remove('active', 'done');
+      if (i < to) ind.classList.add('done');
+    }
+    document.getElementById('card-' + to).classList.add('visible');
+    document.getElementById('step-ind-' + to).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function sendWhatsApp() {
+    const name  = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const vType = document.getElementById('vehicleType').value;
+    const vNum  = document.getElementById('vehicleNum').value.trim();
+    const need  = document.getElementById('need').value;
+    const brand = document.getElementById('tyreBrand').value || 'Not specified';
+    const tube  = document.getElementById('tubeSize').value || 'Not Required';
+    const notes = document.getElementById('notes').value.trim() || 'None';
+
+    const msg =
+      `🛞 *SMV Tyre Agencies – Service Booking*%0A%0A` +
+      `👤 *Name:* ${name}%0A` +
+      `📞 *Phone:* ${phone}%0A` +
+      `🚗 *Vehicle Type:* ${vType}%0A` +
+      `🔢 *Vehicle No:* ${vNum}%0A` +
+      `✅ *Service:* ${need}%0A` +
+      `🏷️ *Tyre Brand:* ${brand}%0A` +
+      `🔵 *Tube Size:* ${tube}%0A` +
+      `📝 *Notes:* ${notes}`;
+
+    window.open(`https://wa.me/919951721203?text=${msg}`, '_blank');
+
+    for (let i = 1; i <= 4; i++) document.getElementById('card-' + i).classList.remove('visible');
+    document.getElementById('success').classList.add('visible');
+  }
+
+  function resetBookingForm() {
+    document.getElementById('success').classList.remove('visible');
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById('card-' + i).classList.remove('visible');
+      const ind = document.getElementById('step-ind-' + i);
+      ind.classList.remove('active', 'done');
+    }
+    document.getElementById('card-1').classList.add('visible');
+    document.getElementById('step-ind-1').classList.add('active');
+  }
+
+  function resetBooking() {
+    showPage('home');
+  }
+</script>
+</body>
+</html>
